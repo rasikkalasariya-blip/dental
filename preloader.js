@@ -3,5 +3,11 @@
   document.documentElement.insertAdjacentHTML('beforeend',markup);
   function hide(){var loader=document.getElementById('primecare-preloader');if(!loader)return;loader.classList.add('is-hidden');setTimeout(function(){if(loader.parentNode)loader.parentNode.removeChild(loader)},650)}
   window.addEventListener('load',function(){setTimeout(hide,350)},{once:true});
-  document.addEventListener('DOMContentLoaded',function(){setTimeout(hide,1800)},{once:true});
+  document.addEventListener('DOMContentLoaded',function(){
+    document.querySelectorAll('img[src$=".png"]').forEach(function(image){
+      image.src=image.src.replace(/\.png$/i,'.jpg');
+    });
+    setTimeout(hide,1800);
+  },{once:true});
 })();
+
